@@ -1759,3 +1759,28 @@ html[data-mail-selection="0"] #rl-right .btn-toolbar a.btn[data-bind*="deleteCom
 	content: "" !important; width: 7px; height: 7px; margin: -4px 2px 0;
 	border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
 }
+
+/* composer: recipient chips are rounded boxes with the cross on the text's line */
+#V-PopupsCompose .emailaddresses li[draggable] {
+	display: inline-flex !important; align-items: center; gap: 8px; border-radius: 6px !important;
+	padding: 4px 8px 4px 10px !important; line-height: 20px;
+}
+#V-PopupsCompose .emailaddresses li[draggable] a { position: static; line-height: 20px; }
+
+/* text drawn by CSS must not take the icon font */
+#V-PopupsCompose #composeUploadButton::after { font-family: var(--fontSans); }
+
+/* editor toolbar: larger icons, lists that show they open and are wide enough for their text */
+.squire-toolbar button.btn { width: 32px; height: 36px; font-size: 18px; }
+.squire-toolbar .btn-group { gap: 0; }
+.squire-toolbar button.btn svg { width: 18px; height: 18px; }
+.squire-toolbar select.btn {
+	-webkit-appearance: none; appearance: none; max-width: none; min-width: 6em; height: 36px;
+	padding: 0 30px 0 12px !important; font-family: var(--fontSans); font-size: 14px; cursor: pointer;
+	background: var(--fm-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 9px center / 14px no-repeat !important;
+}
+
+#V-PopupsCompose header .saved-text { color: var(--fm-muted) !important; }
+#V-PopupsCompose header .close, #V-PopupsCompose header .minimize-custom {
+	color: var(--fm-ink-2) !important; border-color: currentColor !important;
+}
