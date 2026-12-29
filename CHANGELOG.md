@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.0](https://github.com/non7top/snappymail-theme-aether/compare/v0.1.0...v0.2.0) (2026-12-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* rename the theme to aether and the archive after the repository
+
+### Features
+
+* declare that the theme needs themes-engine ([23bee88](https://github.com/non7top/snappymail-theme-aether/commit/23bee881671190bc6225a67f9e69eb7556a896ae))
+* rename the theme to aether and the archive after the repository ([8f294e8](https://github.com/non7top/snappymail-theme-aether/commit/8f294e85b0186a500f595705850423fdd36dff77))
+
 ## 0.1.0 (2026-12-29)
 
 
