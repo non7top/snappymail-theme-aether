@@ -1664,7 +1664,7 @@ body { background: var(--ae-backdrop) fixed var(--fm-bg); }
 #rl-right .btn-toolbar a.btn[data-bind*="moveCommand"] { color: #ffd866 !important; }
 #rl-right .btn-toolbar a.btn[data-bind*="archiveCommand"] { color: #d3bcff !important; }
 #rl-right .btn-toolbar a.btn[data-bind*="spamCommand"] { color: #ffb05c !important; }
-#rl-right .btn-toolbar a.btn[data-bind*="deleteCommand"] { color: #ff8a80 !important; filter: drop-shadow(0 0 3px #ff2d20) drop-shadow(0 0 7px #ff2d20); }
+#rl-right .btn-toolbar a.btn[data-bind*="deleteCommand"] { color: #ff8a80 !important; box-shadow: 0 0 10px 1px #ff2d20; }
 #rl-right .btn-toolbar #more-list-dropdown-id { color: #ffffff !important; }
 #rl-right .btn-toolbar #sort-list-dropdown-id { color: #86e1ff !important; }
 
@@ -1734,4 +1734,60 @@ html[data-mail-folder="junk"] .messageList { border-color: #ff9a3c !important; b
 html[data-mail-selection="0"] #rl-right .btn-toolbar a.btn[data-bind*="moveCommand"],
 html[data-mail-selection="0"] #rl-right .btn-toolbar a.btn[data-bind*="archiveCommand"],
 html[data-mail-selection="0"] #rl-right .btn-toolbar a.btn[data-bind*="spamCommand"],
-html[data-mail-selection="0"] #rl-right .btn-toolbar a.btn[data-bind*="deleteCommand"] { opacity: .35; filter: none; }
+html[data-mail-selection="0"] #rl-right .btn-toolbar a.btn[data-bind*="deleteCommand"] { opacity: .8; box-shadow: none; }
+
+/* dark tiles keep the coloured icons readable on the glass */
+#rl-right #V-MailMessageList > .btn-toolbar .btn, #rl-right #V-MailMessageView .top-toolbar .btn {
+	background-color: rgba(12, 26, 58, .42) !important; border-color: var(--ae-edge) !important;
+}
+#rl-right #V-MailMessageList > .btn-toolbar .btn:hover, #rl-right #V-MailMessageView .top-toolbar .btn:hover {
+	background-color: rgba(12, 26, 58, .68) !important;
+}
+
+/* white text needs a hover darker than the tile, never a pale one */
+.b-folders .b-content a:not(.selected):hover, .b-folders .b-categories a:not(.selected):hover {
+	background-color: var(--ae-tile-hover) !important; color: #fff !important;
+}
+
+/* the account button reads as a menu: a rounded box with a chevron */
+#top-system-dropdown-id {
+	display: inline-flex !important; align-items: center; gap: 8px; line-height: 1; text-decoration: none !important;
+	border-radius: 6px !important;
+}
+#top-system-dropdown-id .accountPlace, #top-system-dropdown-id i { line-height: 18px; margin: 0; }
+#top-system-dropdown-id::after {
+	content: "" !important; width: 7px; height: 7px; margin: -4px 2px 0;
+	border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+
+/* composer: recipient chips are rounded boxes with the cross on the text's line */
+#V-PopupsCompose .emailaddresses li[draggable] {
+	display: inline-flex !important; align-items: center; gap: 8px; border-radius: 6px !important;
+	padding: 4px 8px 4px 10px !important; line-height: 20px;
+}
+#V-PopupsCompose .emailaddresses li[draggable] a { position: static; line-height: 20px; }
+
+/* text drawn by CSS must not take the icon font */
+#V-PopupsCompose #composeUploadButton::after { font-family: var(--fontSans); }
+
+/* editor toolbar: larger icons, lists that show they open and are wide enough for their text */
+.squire-toolbar button.btn { width: 32px; height: 36px; font-size: 18px; }
+.squire-toolbar .btn-group { gap: 0; }
+.squire-toolbar button.btn svg { width: 18px; height: 18px; }
+.squire-toolbar select.btn {
+	-webkit-appearance: none; appearance: none; max-width: none; min-width: 6em; height: 36px;
+	padding: 0 30px 0 12px !important; font-family: var(--fontSans); font-size: 14px; cursor: pointer;
+	background: var(--fm-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 9px center / 14px no-repeat !important;
+}
+
+#V-PopupsCompose header .saved-text { color: var(--fm-muted) !important; }
+#V-PopupsCompose header .close, #V-PopupsCompose header .minimize-custom {
+	color: var(--fm-ink-2) !important; border-color: currentColor !important;
+}
+
+/* every other row is a shade bluer; unread mail has a solid bar on the right */
+.messageList .messageListItem:nth-child(even of .messageListItem):not(.selected):not(.focused),
+.messageList .messageListItem.unseen:nth-child(even of .messageListItem):not(.selected):not(.focused) {
+	background-color: color-mix(in srgb, var(--fm-surface-2) 82%, var(--ae-active)) !important;
+}
+.messageList .messageListItem.unseen { border-right: 6px solid var(--ae-active) !important; }
