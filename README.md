@@ -15,6 +15,10 @@ With [snappy-plugin-manager](https://github.com/non7top/snappy-plugin-manager):
 add `https://github.com/non7top/snappymail-theme-aether` to its repositories,
 press "Check for updates" and install.
 
+The avatars, folder tints and date groups come from the
+[themes-engine](https://github.com/non7top/snappymail-themes-engine) plugin. Add its
+repository too and it is installed with the theme.
+
 By hand: unpack `snappymail-theme-aether-X.Y.Z.tgz` from the
 [latest release](https://github.com/non7top/snappymail-theme-aether/releases/latest)
 into the `themes/` folder of SnappyMail, next to `index.php`.

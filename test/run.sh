@@ -18,7 +18,7 @@ rm "$WORK/sm.tgz"
 "$here/../scripts/package.sh" 0.0.0
 # the file types snappy-plugin-manager accepts in a theme
 if tar tzf "$here/../dist/snappymail-theme-aether-0.0.0.tgz" | grep -v '/$' |
-	grep -vE '/(VERSION|LICENSE|NOTICE|README)$|\.(css|less|png|jpe?g|gif|svg|webp|woff2?|ttf|md)$'; then
+	grep -vE '/(VERSION|REQUIRES|LICENSE|NOTICE|README)$|\.(css|less|png|jpe?g|gif|svg|webp|woff2?|ttf|md)$'; then
 	echo "FAIL the archive has files the plugin manager refuses"
 	exit 1
 fi
