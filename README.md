@@ -1,7 +1,9 @@
 # snappymail-theme-aether
 
 Aether is a theme for [SnappyMail](https://github.com/the-djmaze/snappymail),
-based on its Quokka theme. It follows the light or dark setting of the system.
+based on its Quokka theme: a steel-blue backdrop with translucent tiles, a solid
+blue selection and orange accents. It follows the light or dark setting of the
+system.
 
 ![light](docs/light.png)
 
@@ -46,5 +48,5 @@ and leaves screenshots in `/tmp/snappymail-theme-aether-test/shots`.
 ## License and credits
 
 GNU AGPL version 3, as SnappyMail; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
-The design is the Quokka theme by Filippo Giuliani. The Inter font is under the
+The layout and icons come from the Quokka theme by Filippo Giuliani. The Inter font is under the
 [SIL Open Font License](theme-aether/fonts/OFL.md).

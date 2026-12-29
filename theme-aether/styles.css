@@ -1,5 +1,5 @@
-/* Quokka: a calm, flat look for SnappyMail. Cool grays, one navy accent, thin borders instead of shadows, Inter,
-   thin stroke icons. Light and dark follow the device. Phone and computer layouts.
+/* Aether: SnappyMail's Quokka restyled as blue glass (the last section of this file). Inter, thin stroke icons.
+   Light and dark follow the device. Phone and computer layouts.
    Styles SnappyMail's own markup and the plugins auto-categories, send-later, snooze, login-oidc and avatars. */
 
 /* Inter (SIL Open Font License, fonts/OFL.md), served with the theme: no request to Google */
@@ -1594,3 +1594,105 @@ input[type="radio"]:focus-visible { outline: 2px solid var(--fm-primary); outlin
 
 /* a pressed button (btn-group choices, toggles): the primary's soft colour, as the editor's toolbar */
 .btn.active, .btn-group > .btn.active { background: var(--fm-primary-soft) !important; color: var(--fm-primary) !important; border-color: var(--fm-primary-soft) !important; box-shadow: none !important; }
+
+/* ================= Aether: blue glass =================
+   A steel-blue backdrop with translucent tiles on it; mail itself stays on opaque panels. */
+:root {
+	--fm-bg: light-dark(#5d77a0, #172135);
+	--fm-surface: light-dark(#f3f6fc, #202b41);
+	--fm-surface-2: light-dark(#e2e9f5, #2a3751);
+	--fm-ink: light-dark(#152036, #e8edf7);
+	--fm-ink-2: light-dark(#2f3c57, #c8d1e4);
+	--fm-muted: light-dark(#53607a, #9dabc6);
+	--fm-line: light-dark(#cdd7e9, #33425f);
+	--fm-line-strong: light-dark(#aebbd4, #465778);
+	--fm-primary: light-dark(#2a5fc4, #7fadf5);
+	--fm-primary-ink: light-dark(#ffffff, #0d1626);
+	--fm-primary-soft: light-dark(#d3e0f7, #30446b);
+
+	--ae-backdrop: linear-gradient(165deg, light-dark(#7890b6, #243352) 0%, var(--fm-bg) 45%, light-dark(#48608a, #101828) 100%);
+	--ae-tile: rgba(255, 255, 255, .14);
+	--ae-tile-hover: rgba(255, 255, 255, .24);
+	--ae-edge: rgba(255, 255, 255, .22);
+	--ae-glass-ink: #ffffff;
+	--ae-glass-muted: #e3e9f5;
+	--ae-active: #2a63c8;
+	--ae-accent: #e8590c;
+
+	--border-radius: 4px;
+	--input-border-radius: 4px;
+	--btn-border-radius: 4px;
+	--dialog-border-radius: 6px;
+	--login-border-radius: 6px;
+	--main-bg-image: var(--ae-backdrop);
+}
+body { background: var(--ae-backdrop) fixed var(--fm-bg); }
+.btn, input, select, textarea, .dropdown-menu li > a { border-radius: 4px !important; }
+.dropdown-menu, .modal, dialog, .messageList, .messageView { border-radius: 6px !important; }
+
+/* folders: a stack of tiles, the open one solid blue, unread counts in orange */
+.b-folders .b-content a, .b-folders .b-categories a {
+	background-color: var(--ae-tile); color: var(--ae-glass-ink) !important;
+	border-radius: 4px; margin: 2px 8px;
+}
+.b-folders .b-content a:hover, .b-folders .b-categories a:hover { background-color: var(--ae-tile-hover); }
+.b-folders .b-content a.selected, .b-folders .b-content a.focused, .b-folders .b-categories a.selected {
+	background-color: var(--ae-active) !important; color: #fff !important;
+}
+.b-folders { --unread-count-color: #fff; --unread-count-bg-color: var(--ae-accent); }
+.b-folders .b-categories-title { color: var(--ae-glass-muted); }
+.b-folders hr, .b-folders .b-content > .b-categories-title { border-color: var(--ae-edge); }
+
+/* buttons that sit on the backdrop */
+.b-folders .b-toolbar .btn, .b-folders .b-toolbar .buttonCompose {
+	background: var(--ae-tile) !important; border-color: var(--ae-edge) !important; color: var(--ae-glass-ink) !important;
+	border-radius: 4px !important;
+}
+.b-folders .b-toolbar .buttonCompose { background: var(--ae-active) !important; }
+.b-folders .b-toolbar .btn:hover { filter: brightness(1.12); }
+#V-MailMessageList > .btn-toolbar .btn, #V-MailMessageView .top-toolbar .btn,
+#top-system-dropdown-id, #rl-left .toggleLeft {
+	color: var(--ae-glass-ink) !important;
+}
+#V-MailMessageList > .btn-toolbar .btn:hover, #V-MailMessageView .top-toolbar .btn:hover, #top-system-dropdown-id:hover {
+	background-color: var(--ae-tile-hover) !important;
+}
+#top-system-dropdown-id { background: var(--ae-tile) !important; border-color: var(--ae-edge) !important; }
+
+/* the panels */
+.messageList, .messageView { border-color: var(--ae-edge) !important; box-shadow: 0 6px 24px rgba(8, 16, 36, .28) !important; }
+#V-SettingsPane, #V-AdminPane { background: var(--fm-surface) !important; }
+#V-AdminPane > .b-toolbar { background: var(--fm-surface); }
+
+/* mail rows as tiles with a gap between them */
+.messageListItem {
+	margin: 2px 4px; border-bottom: 0 !important; border-radius: 4px;
+	background-color: var(--fm-surface-2);
+}
+.messageListItem.unseen, .messageListItem [data-unseen] { background-color: var(--fm-surface-2) !important; }
+.messageListItem.unseen .senderParent::before { background: var(--ae-accent); border-radius: 2px; }
+.messageListItem.focused { background-color: var(--fm-primary-soft) !important; }
+.messageListItem.selected, .messageListItem.focused.selected {
+	background-color: var(--ae-active) !important; border-left-color: var(--ae-accent) !important;
+}
+.messageListItem.selected .senderParent, .messageListItem.selected .subjectParent, .messageListItem.selected .previewParent,
+.messageListItem.selected time, .messageListItem.selected .flagParent, .messageListItem.selected .attachmentParent { color: #fff !important; }
+.messageListItem.selected .checkboxMessage::before { border-color: #fff; }
+
+/* settings menu beside the pages; the phone's row of pills keeps its own colours */
+@media screen and (min-width: 1024px) {
+	#V-SettingsMenu nav a, #V-AdminMenu nav a, #V-SettingsMenu > .b-toolbar .btn[data-icon] {
+		color: var(--ae-glass-ink) !important;
+	}
+	#V-SettingsMenu nav a { background: var(--ae-tile) !important; border-radius: 4px; }
+	#V-AdminMenu nav a { background: var(--ae-tile); border-radius: 4px; }
+	#V-SettingsMenu nav a:hover, #V-AdminMenu nav a:hover, #V-SettingsMenu > .b-toolbar .btn[data-icon]:hover {
+		background: var(--ae-tile-hover) !important; color: #fff !important;
+	}
+	#V-SettingsMenu nav a.selected, #V-AdminMenu nav a.selected { background: var(--ae-active) !important; color: #fff !important; }
+}
+@media screen and (max-width: 1023px) {
+	#rl-left .b-folders .b-toolbar { background: var(--fm-bg); }
+	#V-MailFolderList .b-footer .toggleLeft, #V-AdminMenu nav a { color: var(--ae-glass-ink) !important; }
+	#V-MailMessageList .buttonCompose { background: var(--ae-active) !important; color: #fff !important; border-radius: 6px !important; }
+}
