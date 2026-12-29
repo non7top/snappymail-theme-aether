@@ -1705,3 +1705,33 @@ body { background: var(--ae-backdrop) fixed var(--fm-bg); }
 	#V-MailFolderList .b-footer .toggleLeft, #V-AdminMenu nav a { color: var(--ae-glass-ink) !important; }
 	#V-MailMessageList .buttonCompose { background: var(--ae-active) !important; color: #fff !important; border-radius: 6px !important; }
 }
+
+/* asked of the themes-engine plugin; without it nothing below matches */
+:root {
+	--engine-marks: "folder selection sender";
+	--engine-group-min: "3";
+}
+
+.messageListItem .senderParent[data-mail-initial]::before {
+	content: attr(data-mail-initial) !important;
+	display: inline-block; width: 1.5em; height: 1.5em; margin-right: .45em;
+	border-radius: 50%; line-height: 1.5em; text-align: center; color: #fff;
+	font-family: inherit; font-size: .85em; font-weight: 700;
+}
+.senderParent[data-mail-hue="0"]::before { background: #c2410c !important; }
+.senderParent[data-mail-hue="1"]::before { background: #a16207 !important; }
+.senderParent[data-mail-hue="2"]::before { background: #3f7d20 !important; }
+.senderParent[data-mail-hue="3"]::before { background: #0f766e !important; }
+.senderParent[data-mail-hue="4"]::before { background: #1d6fb8 !important; }
+.senderParent[data-mail-hue="5"]::before { background: #4f46e5 !important; }
+.senderParent[data-mail-hue="6"]::before { background: #8b3fb8 !important; }
+.senderParent[data-mail-hue="7"]::before { background: #be185d !important; }
+.messageListItem.unseen .senderParent[data-mail-initial]::before { box-shadow: 0 0 0 2px var(--ae-accent); }
+
+html[data-mail-folder="trash"] .messageList { border-color: #ff5a4f !important; box-shadow: 0 0 14px rgba(255, 45, 32, .55) !important; }
+html[data-mail-folder="junk"] .messageList { border-color: #ff9a3c !important; box-shadow: 0 0 14px rgba(255, 140, 30, .5) !important; }
+
+html[data-mail-selection="0"] #rl-right .btn-toolbar a.btn[data-bind*="moveCommand"],
+html[data-mail-selection="0"] #rl-right .btn-toolbar a.btn[data-bind*="archiveCommand"],
+html[data-mail-selection="0"] #rl-right .btn-toolbar a.btn[data-bind*="spamCommand"],
+html[data-mail-selection="0"] #rl-right .btn-toolbar a.btn[data-bind*="deleteCommand"] { opacity: .35; filter: none; }
