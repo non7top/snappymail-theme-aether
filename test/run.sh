@@ -17,13 +17,13 @@ rm "$WORK/sm.tgz"
 
 "$here/../scripts/package.sh" 0.0.0
 # the file types snappy-plugin-manager accepts in a theme
-if tar tzf "$here/../dist/theme-aether-0.0.0.tgz" | grep -v '/$' |
+if tar tzf "$here/../dist/snappymail-theme-aether-0.0.0.tgz" | grep -v '/$' |
 	grep -vE '/(VERSION|LICENSE|NOTICE|README)$|\.(css|less|png|jpe?g|gif|svg|webp|woff2?|ttf|md)$'; then
 	echo "FAIL the archive has files the plugin manager refuses"
 	exit 1
 fi
 mkdir -p "$WORK/snappymail/themes"
-tar xzf "$here/../dist/theme-aether-0.0.0.tgz" -C "$WORK/snappymail/themes"
+tar xzf "$here/../dist/snappymail-theme-aether-0.0.0.tgz" -C "$WORK/snappymail/themes"
 
 compose up -d web dovecot
 sleep 3
@@ -34,7 +34,7 @@ cat > "$D/domains/default.json" <<'EOF'
 "SMTP":{"host":"dovecot","port":25,"type":0,"useAuth":false,"ssl":{"verify_peer":false}},
 "Sieve":{"host":"dovecot","port":4190,"type":0,"enabled":false,"ssl":{"verify_peer":false}},"whiteList":""}
 EOF
-sed -i '/^\[webmail\]/,/^\[/{s/^theme = .*/theme = "theme-aether@custom"/}' "$D/configs/application.ini"
+sed -i '/^\[webmail\]/,/^\[/{s/^theme = .*/theme = "aether@custom"/}' "$D/configs/application.ini"
 
 mail() {
 	printf 'Date: Mon, 28 Dec 2026 %s:00 +0000\r\nFrom: %s\r\nTo: test@example.test\r\nSubject: %s\r\n\r\n%s\r\n' "$@" |
