@@ -5,5 +5,5 @@ Based on the Quokka theme of SnappyMail 3.3.3 by Filippo Giuliani
 (https://github.com/the-djmaze/snappymail), GNU AGPL version 3.
 Modified by non7top in December 2026: restyled as blue glass.
 
-The Inter font in theme-aether/fonts is under the SIL Open Font License, see
-theme-aether/fonts/OFL.md.
+The Inter font in aether/fonts is under the SIL Open Font License, see
+aether/fonts/OFL.md.
