@@ -1784,3 +1784,10 @@ html[data-mail-selection="0"] #rl-right .btn-toolbar a.btn[data-bind*="deleteCom
 #V-PopupsCompose header .close, #V-PopupsCompose header .minimize-custom {
 	color: var(--fm-ink-2) !important; border-color: currentColor !important;
 }
+
+/* every other row is a shade bluer; unread mail has a solid bar on the right */
+.messageList .messageListItem:nth-child(even of .messageListItem):not(.selected):not(.focused),
+.messageList .messageListItem.unseen:nth-child(even of .messageListItem):not(.selected):not(.focused) {
+	background-color: color-mix(in srgb, var(--fm-surface-2) 82%, var(--ae-active)) !important;
+}
+.messageList .messageListItem.unseen { border-right: 6px solid var(--ae-active) !important; }
