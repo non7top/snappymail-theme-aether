@@ -1659,6 +1659,15 @@ body { background: var(--ae-backdrop) fixed var(--fm-bg); }
 }
 #top-system-dropdown-id { background: var(--ae-tile) !important; border-color: var(--ae-edge) !important; }
 
+/* a colour for each mail action; no :is() here, it lost the selected row's colour */
+#rl-right .btn-toolbar a.btn[data-bind*="reload"] { color: #8ff0a4 !important; }
+#rl-right .btn-toolbar a.btn[data-bind*="moveCommand"] { color: #ffd866 !important; }
+#rl-right .btn-toolbar a.btn[data-bind*="archiveCommand"] { color: #d3bcff !important; }
+#rl-right .btn-toolbar a.btn[data-bind*="spamCommand"] { color: #ffb05c !important; }
+#rl-right .btn-toolbar a.btn[data-bind*="deleteCommand"] { color: #ff8a80 !important; filter: drop-shadow(0 0 3px #ff2d20) drop-shadow(0 0 7px #ff2d20); }
+#rl-right .btn-toolbar #more-list-dropdown-id { color: #ffffff !important; }
+#rl-right .btn-toolbar #sort-list-dropdown-id { color: #86e1ff !important; }
+
 /* the panels */
 .messageList, .messageView { border-color: var(--ae-edge) !important; box-shadow: 0 6px 24px rgba(8, 16, 36, .28) !important; }
 #V-SettingsPane, #V-AdminPane { background: var(--fm-surface) !important; }
