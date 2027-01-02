@@ -34,7 +34,7 @@ cat > "$D/domains/default.json" <<'EOF'
 "SMTP":{"host":"dovecot","port":25,"type":0,"useAuth":false,"ssl":{"verify_peer":false}},
 "Sieve":{"host":"dovecot","port":4190,"type":0,"enabled":false,"ssl":{"verify_peer":false}},"whiteList":""}
 EOF
-sed -i '/^\[webmail\]/,/^\[/{s/^theme = .*/theme = "aether@custom"/}' "$D/configs/application.ini"
+sed -i '/^\[webmail\]/,/^\[/{s/^theme = .*/theme = "Aether@custom"/}' "$D/configs/application.ini"
 
 mail() {
 	printf 'Date: Mon, 28 Dec 2026 %s:00 +0000\r\nFrom: %s\r\nTo: test@example.test\r\nSubject: %s\r\n\r\n%s\r\n' "$@" |

@@ -1961,7 +1961,7 @@ body { background: var(--ae-backdrop) fixed var(--fm-bg); }
 	}
 }
 
-/* themes picker: replace default green selection box and capitalize lowercase folder names */
+/* themes picker: replace default green selection box */
 #V-Settings-Themes figure {
 	border: 1.5px solid var(--fm-line); border-radius: 10px; padding: 10px;
 	background: var(--fm-surface-2); transition: background-color .14s, border-color .14s;
@@ -1972,7 +1972,6 @@ body { background: var(--ae-backdrop) fixed var(--fm-bg); }
 	box-shadow: 0 3px 10px rgba(8, 16, 36, .14);
 }
 #V-Settings-Themes figure figcaption { font-weight: 500; color: var(--fm-ink); }
-#V-Settings-Themes figure figcaption::first-letter { text-transform: uppercase; }
 #V-Settings-Themes figure img { display: block; margin: 0 auto; border-radius: 6px; }
 
 /* asked of the themes-engine plugin; without it nothing below matches */
