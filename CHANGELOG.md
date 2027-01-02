@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.4.0](https://github.com/non7top/snappymail-theme-aether/compare/v0.3.0...v0.4.0) (2027-01-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* rename theme folder to Aether
+
+### Features
+
+* rename theme folder to Aether ([a8a6d39](https://github.com/non7top/snappymail-theme-aether/commit/a8a6d3978da1c182872ced88da85897c828a0030))
+
+
+### Bug Fixes
+
+* **themes:** capitalize labels and style the picker ([49daaf1](https://github.com/non7top/snappymail-theme-aether/commit/49daaf1018ae0efe8f1020549825949e1eb4f95b))
+
 ## [0.3.0](https://github.com/non7top/snappymail-theme-aether/compare/v0.2.1...v0.3.0) (2027-01-02)
 
 
