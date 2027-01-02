@@ -1849,16 +1849,19 @@ body { background: var(--ae-backdrop) fixed var(--fm-bg); }
 	border: 1px solid var(--fm-line) !important; background-color: var(--fm-surface-2) !important;
 }
 
-/* message rows: clean airy cards, subtle alternation, crisp unread dot */
+/* message rows: clean airy cards, subtle alternation, left orange bar + dot on unread */
 .messageListItem {
-	margin: 2px 8px; padding: 10px 10px 10px 6px; border: 0 !important; border-radius: 10px;
+	margin: 2px 8px; padding: 10px 10px 10px 6px; border: 0 !important; border-left: 3px solid transparent !important; border-radius: 10px;
 	background-color: transparent; transition: background-color .12s;
 }
 .messageList .messageListItem:nth-child(even of .messageListItem):not(.selected):not(.focused) {
 	background-color: light-dark(rgba(226, 233, 245, .45), rgba(255, 255, 255, .04)) !important;
 }
 .messageListItem:hover:not(.selected) { background-color: var(--fm-surface-2) !important; }
-.messageListItem.unseen, .messageListItem [data-unseen] { background-color: light-dark(#ffffff, rgba(37, 99, 235, .12)) !important; }
+.messageListItem.unseen, .messageListItem [data-unseen] {
+	background-color: light-dark(#ffffff, rgba(37, 99, 235, .12)) !important;
+	border-left-color: var(--ae-accent) !important;
+}
 .messageList .messageListItem.unseen:nth-child(even of .messageListItem):not(.selected):not(.focused) {
 	background-color: light-dark(rgba(232, 239, 251, .72), rgba(37, 99, 235, .18)) !important;
 }
@@ -1868,7 +1871,10 @@ body { background: var(--ae-backdrop) fixed var(--fm-bg); }
 .messageListItem.selected, .messageListItem.focused.selected {
 	background: linear-gradient(180deg, var(--ae-active-top) 0%, var(--ae-active) 100%) !important;
 	box-shadow: 0 3px 10px rgba(15, 36, 84, .22), inset 0 1px 0 rgba(255, 255, 255, .18);
-	border-left: 0 !important;
+	border-left-color: transparent !important;
+}
+.messageListItem.selected.unseen, .messageListItem.focused.selected.unseen {
+	border-left-color: var(--ae-accent) !important;
 }
 .messageListItem time { font-variant-numeric: tabular-nums; }
 .messageListItem.selected .senderParent, .messageListItem.selected .subjectParent, .messageListItem.selected .previewParent,
