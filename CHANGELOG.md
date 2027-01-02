@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.3.0](https://github.com/non7top/snappymail-theme-aether/compare/v0.2.1...v0.3.0) (2027-01-02)
+
+
+### Features
+
+* modernize glass surfaces, toolbars, list rows, and icons ([1226392](https://github.com/non7top/snappymail-theme-aether/commit/122639212b65bb13b4f2617c1fd71901e371da58))
+* modernize glass surfaces, toolbars, list rows, and icons ([09d1ca3](https://github.com/non7top/snappymail-theme-aether/commit/09d1ca3e88f2d11d2623ac09b075a65eb839fa9f))
+
+
+### Bug Fixes
+
+* restore left orange bar on unread messages ([639d32b](https://github.com/non7top/snappymail-theme-aether/commit/639d32b55e590426669207289673495e9356963d))
+* tighten corner radii and straighten unread bar ([fd260b1](https://github.com/non7top/snappymail-theme-aether/commit/fd260b13358344911234ca71dffd09e6513e3aca))
+* tighten corner radii and straighten unread bar ([1f1d335](https://github.com/non7top/snappymail-theme-aether/commit/1f1d33597a54597b156751edf3ba8323380bd3ff))
+
 ## [0.2.1](https://github.com/non7top/snappymail-theme-aether/compare/v0.2.0...v0.2.1) (2026-12-29)
 
 
