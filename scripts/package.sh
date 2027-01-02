@@ -2,7 +2,7 @@
 # Usage: package.sh <version>. Writes dist/snappymail-theme-aether-<version>.tgz and dist/SHA256SUMS.
 set -euo pipefail
 version=${1:?version}
-name=aether
+name=Aether
 cd "$(dirname "$0")/.."
 
 rm -rf dist

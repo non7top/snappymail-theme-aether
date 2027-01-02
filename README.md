@@ -24,7 +24,7 @@ By hand: unpack `snappymail-theme-aether-X.Y.Z.tgz` from the
 into the `themes/` folder of SnappyMail, next to `index.php`.
 
 Then pick it under Settings, Themes. To make it the default, choose it in the
-admin panel or set `theme = "aether@custom"` in the `[webmail]` section of
+admin panel or set `theme = "Aether@custom"` in the `[webmail]` section of
 `application.ini`.
 
 ## Verify a release
@@ -53,4 +53,4 @@ and leaves screenshots in `/tmp/snappymail-theme-aether-test/shots`.
 
 GNU AGPL version 3, as SnappyMail; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 The layout and icons come from the Quokka theme by Filippo Giuliani. The Inter font is under the
-[SIL Open Font License](aether/fonts/OFL.md).
+[SIL Open Font License](Aether/fonts/OFL.md).
