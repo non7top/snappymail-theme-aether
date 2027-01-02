@@ -12,7 +12,62 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - run: make test
+
+      - name: Post light-list screenshot to PR
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          set -euo pipefail
+          shot="/tmp/snappymail-theme-aether-test/shots/light-list.png"
+          short_sha="${HEAD_SHA:0:7}"
+          name="pr-${PR}-${short_sha}-aether-light-list.png"
+          dir=$(mktemp -d)
+          cleanup() {
+            git worktree remove --force "$dir/shots" >/dev/null 2>&1 || true
+            rm -rf "$dir"
+          }
+          trap cleanup EXIT
+
+          if git ls-remote --exit-code --heads origin ci-screenshots >/dev/null 2>&1; then
+            git fetch --depth=1 origin ci-screenshots
+            base=FETCH_HEAD
+          else
+            empty_tree=$(git hash-object -t tree /dev/null)
+            base=$(git commit-tree "$empty_tree" -m "chore: initialize ci-screenshots")
+          fi
+          git worktree add --detach "$dir/shots" "$base"
+
+          pushed=0
+          for _ in 1 2 3; do
+            cp "$shot" "$dir/shots/$name"
+            git -C "$dir/shots" add "$name"
+            if git -C "$dir/shots" diff --cached --quiet; then
+              pushed=1
+              break
+            fi
+            git -C "$dir/shots" commit -m "chore: add $name"
+            if git -C "$dir/shots" push origin HEAD:refs/heads/ci-screenshots; then
+              pushed=1
+              break
+            fi
+            git fetch --depth=1 origin ci-screenshots
+            git -C "$dir/shots" reset --mixed FETCH_HEAD
+          done
+          test "$pushed" -eq 1
+
+          url="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/ci-screenshots/$name"
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "![$name]($url)"
